@@ -1,6 +1,6 @@
-# xashruu Apps
+# Xashruu Apps
 
-Tüm **xashruu** uygulama ve oyunlarının vitrin sayfası:  
+Tüm **Xashruu** uygulama ve oyunlarının vitrin sayfası:  
 👉 **[https://ahsencakir.github.io/xashruu-apps/](https://ahsencakir.github.io/xashruu-apps/)**
 
 ---
@@ -9,4 +9,4 @@ Tüm **xashruu** uygulama ve oyunlarının vitrin sayfası:
 - **Kitaplığım** — Kişisel kütüphane & e-kitap okuyucu ([Detaylar](https://ahsencakir.github.io/xashruu-apps/kitapligim/))
 - **RafTakip**, **VakitNote**, **Ashen Translator**, **CheckRift**, **Cryptblade** — Kapalı Beta
 
-© 2026 xashruu. All Rights Reserved.
+© 2026 Xashruu. All Rights Reserved.
