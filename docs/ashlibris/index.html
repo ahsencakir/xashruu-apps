@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashlibris — Personal Library &amp; Reader</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --bg-glow: #f0e0ce;
+      --surface: #ffffff;
+      --border: #dfd4c5;
+      --text: #221b17;
+      --muted: #655950;
+      --accent: #9a4f2c;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(154, 79, 44, 0.11);
+      --soon-bg: rgba(101, 89, 80, 0.08);
+    }
+    html[data-theme="dark"] {
+      --bg: #140e0b;
+      --bg-glow: #2f1b11;
+      --surface: #1e1713;
+      --border: #3a2e26;
+      --text: #f1e9df;
+      --muted: #b7aaa0;
+      --accent: #e0915a;
+      --accent-ink: #1c1009;
+      --accent-soft: rgba(224, 145, 90, 0.14);
+      --soon-bg: rgba(183, 170, 160, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, var(--bg-glow) 0%, var(--bg) 48%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 56px;
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .controls { display: inline-flex; align-items: center; gap: 8px; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: var(--accent-ink); }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+    .hero p { margin: 0 0 20px; color: var(--muted); font-size: 1rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn.soon {
+      background: var(--soon-bg);
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      cursor: default;
+      pointer-events: none;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .features li {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+    .features strong { display: block; margin-bottom: 3px; color: var(--text); }
+    .features span { color: var(--muted); font-size: 0.86rem; }
+    .note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 8px 0 0;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('xashruu_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="../" data-en="← All Xashruu Apps" data-tr="← Tüm Xashruu Uygulamaları"></a>
+      <div class="controls">
+        <button type="button" id="btn-theme" class="theme-btn" onclick="toggleTheme()"></button>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" id="btn-en" class="lang-btn active" onclick="setLang('en')">EN</button>
+          <button type="button" id="btn-tr" class="lang-btn" onclick="setLang('tr')">TR</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="hero">
+      <span class="badge" data-en="Windows (x64) &amp; Android • Offline-First • No Account" data-tr="Windows (x64) ve Android • Çevrimdışı Öncelikli • Hesap Gerektirmez"></span>
+      <h1>Ashlibris</h1>
+      <p data-en="A warm, local-first personal library, physical bookcase organizer, interactive TR/EN e-book reader with an embedded 147k offline dictionary, and SM-2 flashcard trainer — completely ad-free and private." data-tr="Sıcak ve çevrimdışı öncelikli kişisel kütüphane, fiziksel kitaplık dolabı düzenleyici, 147 bin kelimelik gömülü sözlüklü etkileşimli TR/EN okuyucu ve SM-2 kelime kartı uygulaması — tamamen reklamsız ve gizlilik odaklı."></p>
+      <div class="cta-row">
+        <a class="btn" href="https://github.com/ahsencakir/ashlibris/releases/latest" target="_blank" rel="noopener noreferrer" data-en="Download Windows Edition (.exe / Portable)" data-tr="Windows Sürümünü İndir (.exe / Taşınabilir)"></a>
+        <a class="btn soon" href="#" aria-disabled="true" data-en="Google Play (Closed Beta)" data-tr="Google Play (Kapalı Beta)"></a>
+        <a class="btn secondary" href="https://ahsencakir.github.io/xashruu-policies/ashlibris/" data-en="Privacy Policy" data-tr="Gizlilik Politikası"></a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Key Features" data-tr="Öne Çıkan Özellikler"></h2>
+      <ul class="features">
+        <li>
+          <strong data-en="Interactive TR/EN Reader &amp; 147k Dictionary" data-tr="Etkileşimli TR/EN Okuyucu &amp; 147k Sözlük"></strong>
+          <span data-en="Read EPUB, PDF, and TXT with paginated or scroll views, tap any word for instant offline definitions, phrasal verb matching, TTS read-aloud, highlights, and notes." data-tr="EPUB, PDF ve TXT kitapları sayfa veya kaydırma modunda okuyun; kelimeye dokunup anında çevrimdışı anlam, deyim eşleştirme, sesli okuma, vurgu ve not kullanın."></span>
+        </li>
+        <li>
+          <strong data-en="Physical Bookcase &amp; Shelf Organizer" data-tr="Fiziksel Kitaplık ve Raf Düzeni"></strong>
+          <span data-en="Map your real bookshelves with wooden cabinet views, drag-to-reorder shelf placement, position notes, custom collections, reading queue, and lending tracker." data-tr="Gerçek kitaplıklarınızı ahşap dolap görünümünde raflayın; sürükle-bırak raf sırası, konum notu, koleksiyonlar, okuma sırası ve ödünç takibi tutun."></span>
+        </li>
+        <li>
+          <strong data-en="ISBN Barcode, Cover OCR &amp; Title Search" data-tr="ISBN Barkod, Kapak OCR ve İsim Arama"></strong>
+          <span data-en="Scan book ISBN barcodes or covers on Android with on-device ML Kit OCR, or search by title/ISBN on PC with automatic duplicate detection." data-tr="Android'de cihaz içi ML Kit ile ISBN barkodu ve kitap kapağı tarayın; PC'de isim veya ISBN ile Türkçe/yabancı baskıları kopya korumasıyla ekleyin."></span>
+        </li>
+        <li>
+          <strong data-en="SM-2 Flashcards &amp; Quotes Notebook" data-tr="SM-2 Kelime Kartları &amp; Alıntılar Defteri"></strong>
+          <span data-en="Save words from books into custom groups, review with SM-2 spaced repetition, and export all highlights and notes to Markdown or TXT." data-tr="Kitaplardan kelimeleri gruplara kaydedip SM-2 aralıklı tekrarla çalışın; tüm alıntı ve notlarınızı Markdown veya TXT olarak dışa aktarın."></span>
+        </li>
+        <li>
+          <strong data-en="Local Wi-Fi QR Sync (PC ↔ Android)" data-tr="Yerel Wi-Fi QR Aktarımı (PC ↔ Android)"></strong>
+          <span data-en="Sync books, shelves, covers, words, highlights, and notes directly between phone and PC over your home Wi-Fi using a one-time 6-digit code — zero cloud servers." data-tr="Ev Wi-Fi ağında tek kullanımlık 6 haneli kodla telefon ve PC arasında kitaplarınızı, raflarınızı, kapakları, kelimeleri ve notları bulut sunucu olmadan birleştirin."></span>
+        </li>
+        <li>
+          <strong data-en="Offline Sentence Translation &amp; Optional APIs" data-tr="Çevrimdışı Cümle Çevirisi &amp; Opsiyonel API"></strong>
+          <span data-en="Optional downloadable offline neural translation (ML Kit on Android, ONNX Runtime OPUS-MT on Windows) plus optional BYOK support for Gemini, OpenAI, or DeepL." data-tr="Android'de ML Kit, Windows'ta ONNX Runtime OPUS-MT ile isteğe bağlı çevrimdışı cümle çevirisi ve dileyenler için kendi Gemini, OpenAI veya DeepL anahtarı desteği."></span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Windows Installation &amp; Updates" data-tr="Windows Kurulum ve Güncelleme Notları"></h2>
+      <p class="note" data-en="Installer &amp; Auto-Updates: Ashlibris-Setup.exe installs to your user folder (no admin rights required) with a modern Windows folder picker and automatic in-app update notifications when new versions are released." data-tr="Kurulum ve Otomatik Güncelleme: Ashlibris-Setup.exe yönetici izni gerektirmeden kullanıcı klasörünüze kurulur; modern Windows klasör seçicisi ve yeni sürüm çıktığında uygulama içi tek tıkla güncelleme desteği içerir."></p>
+      <p class="note" data-en="Windows SmartScreen: Because Ashlibris is published by an independent developer without a paid code-signing certificate, Windows may show a SmartScreen prompt on first launch. Click 'More info' → 'Run anyway'." data-tr="Windows SmartScreen: Ashlibris bireysel geliştirici tarafından ücretli kod imzalama sertifikası olmadan paketlendiği için ilk açılışta SmartScreen uyarısı çıkabilir. 'Ek bilgi' → 'Yine de çalıştır' adımlarını izleyin."></p>
+    </section>
+
+    <footer>
+      <span>© 2026 Xashruu &middot; All Rights Reserved</span>
+      <span><a href="mailto:xashruu.interactive@outlook.com">xashruu.interactive@outlook.com</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const THEME_KEY = 'xashruu_theme';
+    const LANG_KEY = 'xashruu_lang';
+
+    function getTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark' || saved === 'light') return saved;
+      } catch (e) {}
+      return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        ? 'dark'
+        : 'light';
+    }
+
+    function getLang() {
+      try {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved === 'en' || saved === 'tr') return saved;
+      } catch (e) {}
+      return (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+    }
+
+    function applyTheme(theme, persist) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (persist) {
+        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+      }
+      updateThemeButton(getLang(), theme);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || getTheme();
+      applyTheme(current === 'dark' ? 'light' : 'dark', true);
+    }
+
+    function updateThemeButton(lang, theme) {
+      const isTr = lang === 'tr';
+      const btn = document.getElementById('btn-theme');
+      if (!btn) return;
+      btn.textContent = theme === 'dark'
+        ? (isTr ? '☀️ Açık' : '☀️ Light')
+        : (isTr ? '🌙 Koyu' : '🌙 Dark');
+    }
+
+    function setLang(lang, persist) {
+      const isTr = lang === 'tr';
+      if (persist !== false) {
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      }
+      document.documentElement.lang = isTr ? 'tr' : 'en';
+      document.title = isTr
+        ? 'Ashlibris — Kişisel Kütüphane ve Okuyucu'
+        : 'Ashlibris — Personal Library & Reader';
+      document.querySelectorAll('[data-en]').forEach((el) => {
+        el.textContent = isTr ? el.getAttribute('data-tr') : el.getAttribute('data-en');
+      });
+      document.getElementById('btn-en').classList.toggle('active', !isTr);
+      document.getElementById('btn-tr').classList.toggle('active', isTr);
+      updateThemeButton(lang, document.documentElement.getAttribute('data-theme') || getTheme());
+    }
+
+    function syncFromStorage() {
+      applyTheme(getTheme(), false);
+      setLang(getLang(), false);
+    }
+
+    syncFromStorage();
+    window.addEventListener('pageshow', syncFromStorage);
+    window.addEventListener('storage', syncFromStorage);
+  </script>
+</body>
+</html>
