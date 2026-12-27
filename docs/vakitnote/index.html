@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VakitNote — Reminders &amp; Daily Planner</title>
+  <style>
+    :root {
+      --bg: #faf6f1;
+      --bg-glow: #f5dfd0;
+      --surface: #ffffff;
+      --border: #eae0d5;
+      --text: #211a16;
+      --muted: #6e6158;
+      --accent: #d65a2b;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(214, 90, 43, 0.11);
+      --soon-bg: rgba(110, 97, 88, 0.08);
+    }
+    html[data-theme="dark"] {
+      --bg: #14100e;
+      --bg-glow: #381e13;
+      --surface: #1e1815;
+      --border: #322924;
+      --text: #f5ede6;
+      --muted: #ada096;
+      --accent: #f08a5d;
+      --accent-ink: #1a100a;
+      --accent-soft: rgba(240, 138, 93, 0.14);
+      --soon-bg: rgba(173, 160, 150, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, var(--bg-glow) 0%, var(--bg) 48%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 56px;
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .controls { display: inline-flex; align-items: center; gap: 8px; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: var(--accent-ink); }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+    .hero p { margin: 0 0 20px; color: var(--muted); font-size: 1rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn.soon {
+      background: var(--soon-bg);
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      cursor: default;
+      pointer-events: none;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .features li {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+    .features strong { display: block; margin-bottom: 3px; color: var(--text); }
+    .features span { color: var(--muted); font-size: 0.86rem; }
+    .note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 8px 0 0;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('xashruu_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="../" data-en="← All Xashruu Apps" data-tr="← Tüm Xashruu Uygulamaları"></a>
+      <div class="controls">
+        <button type="button" id="btn-theme" class="theme-btn" onclick="toggleTheme()"></button>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" id="btn-en" class="lang-btn active" onclick="setLang('en')">EN</button>
+          <button type="button" id="btn-tr" class="lang-btn" onclick="setLang('tr')">TR</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="hero">
+      <span class="badge" data-en="Windows (x64) &amp; Android • Offline-First • No Account" data-tr="Windows (x64) ve Android • Çevrimdışı Öncelikli • Hesap Gerektirmez"></span>
+      <h1>VakitNote</h1>
+      <p data-en="A clean, warm, offline-first personal reminder and daily planner with a native Windows pinnable desktop card, system tray support, weekly &amp; monthly calendars, repeating plans, and Android home widgets — completely ad-free and private." data-tr="Masaüstüne pinlenebilen yerel Windows hatırlatıcı kartı, sistem tepsisi desteği, haftalık/aylık takvim, tekrarlayan planlar ve Android widget stüdyosuyla sıcak, sade ve çevrimdışı öncelikli kişisel hatırlatıcı — tamamen reklamsız ve gizlilik odaklı."></p>
+      <div class="cta-row">
+        <a class="btn" href="https://github.com/ahsencakir/vakitnote/releases/latest" target="_blank" rel="noopener noreferrer" data-en="Download Windows Edition (.exe / Portable)" data-tr="Windows Sürümünü İndir (.exe / Taşınabilir)"></a>
+        <a class="btn soon" href="#" aria-disabled="true" data-en="Google Play (Closed Beta)" data-tr="Google Play (Kapalı Beta)"></a>
+        <a class="btn secondary" href="https://ahsencakir.github.io/xashruu-policies/vakitnote/" data-en="Privacy Policy" data-tr="Gizlilik Politikası"></a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Key Features" data-tr="Öne Çıkan Özellikler"></h2>
+      <ul class="features">
+        <li>
+          <strong data-en="Pinnable Desktop Reminder Card" data-tr="Pinlenebilir Masaüstü Kartı"></strong>
+          <span data-en="Native Win32 + Direct2D desktop card that drags anywhere with saved position, multi-monitor clamping, transparency control, Always on Top (auto-hides in fullscreen), collapse mode, and one-click completion." data-tr="Konum hafızalı, çoklu monitör uyumlu, şeffaflık ayarlı, Her Zaman Üstte (tam ekranda otomatik gizlenen), daraltılabilir ve tek tıkla tamamlama destekli yerel Win32 + Direct2D masaüstü kartı."></span>
+        </li>
+        <li>
+          <strong data-en="System Tray &amp; Single-Instance" data-tr="Sistem Tepsisi &amp; Tek Örnek"></strong>
+          <span data-en="Minimize to tray on close, optional launch at Windows startup, quick tray menu, desktop keyboard shortcuts (Ctrl+N, Ctrl+1..4, Esc), and dark/light titlebar sync." data-tr="Kapatınca sistem tepsisine küçültme, Windows açılışında başlatma, hızlı tepsi menüsü, klavye kısayolları (Ctrl+N, Ctrl+1..4, Esc) ve pencere başlık çubuğu tema uyumu."></span>
+        </li>
+        <li>
+          <strong data-en="Flexible Timing &amp; Repeating Plans" data-tr="Esnek Süre &amp; Tekrarlayan Planlar"></strong>
+          <span data-en="Alert on time, 5m / 15m / 1h / 1d before, or set any custom hours and minutes lead time. Supports daily, weekday, weekly, and monthly repeat rules plus quick templates." data-tr="Tam zamanında, 5 dk / 15 dk / 1 saat / 1 gün önce veya özel saat/dakika kadar önceden bildirim. Günlük, hafta içi, haftalık, aylık tekrarlar ve hızlı şablonlar."></span>
+        </li>
+        <li>
+          <strong data-en="Weekly &amp; Monthly Calendar" data-tr="Haftalık ve Aylık Takvim"></strong>
+          <span data-en="Switch effortlessly between a compact weekly strip and a full monthly calendar view with priority indicators, overdue tags, and instant single or bulk actions." data-tr="Kompakt haftalık şerit ile tam aylık takvim arasında tek tıkla geçiş; öncelik göstergeleri, gecikti etiketleri ve onaysız hızlı tekli/toplu işlemler."></span>
+        </li>
+        <li>
+          <strong data-en="Android Widget Studio &amp; Custom Sounds" data-tr="Android Widget Stüdyosu &amp; Özel Sesler"></strong>
+          <span data-en="Design custom home &amp; lock screen widgets inside the app on Android, pick your own system or audio-file reminder tone, and snooze or complete directly from notifications." data-tr="Android'de uygulama içinden ana ve kilit ekranı widgetları tasarlayın; sistem sesi veya kendi ses dosyanızı seçin, bildirimden doğrudan erteleyin veya tamamlayın."></span>
+        </li>
+        <li>
+          <strong data-en="100% Offline &amp; Privacy-First" data-tr="%100 Çevrimdışı &amp; Gizlilik Odaklı"></strong>
+          <span data-en="No account, no ads, no analytics, and no background network requests. Every reminder and setting stays locally on your device in English or Turkish." data-tr="Hesap, reklam, analitik veya arka plan ağ isteği yok. Tüm hatırlatıcılar ve ayarlar yalnızca cihazınızda Türkçe veya İngilizce olarak saklanır."></span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Windows Installation &amp; Updates" data-tr="Windows Kurulum ve Güncelleme Notları"></h2>
+      <p class="note" data-en="Installer &amp; Auto-Updates: VakitNote-Setup.exe installs to your user folder (%LocalAppData%\Programs\VakitNote) with no admin rights required and supports cancelable, in-app silent updates from GitHub Releases while preserving your data." data-tr="Kurulum ve Otomatik Güncelleme: VakitNote-Setup.exe yönetici izni gerektirmeden kullanıcı klasörünüze (%LocalAppData%\Programs\VakitNote) kurulur; verilerinizi koruyarak iptal edilebilir sessiz uygulama içi güncellemeleri destekler."></p>
+      <p class="note" data-en="Windows SmartScreen: Because VakitNote is published by an independent developer without a paid code-signing certificate, Windows may show a SmartScreen prompt on first launch. Click 'More info' → 'Run anyway'." data-tr="Windows SmartScreen: VakitNote bireysel geliştirici tarafından ücretli kod imzalama sertifikası olmadan paketlendiği için ilk açılışta SmartScreen uyarısı çıkabilir. 'Ek bilgi' → 'Yine de çalıştır' adımlarını izleyin."></p>
+    </section>
+
+    <footer>
+      <span>© 2026 Xashruu &middot; All Rights Reserved</span>
+      <span><a href="mailto:xashruu.interactive@outlook.com">xashruu.interactive@outlook.com</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const THEME_KEY = 'xashruu_theme';
+    const LANG_KEY = 'xashruu_lang';
+
+    function getTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark' || saved === 'light') return saved;
+      } catch (e) {}
+      return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        ? 'dark'
+        : 'light';
+    }
+
+    function getLang() {
+      try {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved === 'en' || saved === 'tr') return saved;
+      } catch (e) {}
+      return (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+    }
+
+    function applyTheme(theme, persist) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (persist) {
+        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+      }
+      updateThemeButton(getLang(), theme);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || getTheme();
+      applyTheme(current === 'dark' ? 'light' : 'dark', true);
+    }
+
+    function updateThemeButton(lang, theme) {
+      const isTr = lang === 'tr';
+      const btn = document.getElementById('btn-theme');
+      if (!btn) return;
+      btn.textContent = theme === 'dark'
+        ? (isTr ? '☀️ Açık' : '☀️ Light')
+        : (isTr ? '🌙 Koyu' : '🌙 Dark');
+    }
+
+    function setLang(lang, persist) {
+      const isTr = lang === 'tr';
+      if (persist !== false) {
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      }
+      document.documentElement.lang = isTr ? 'tr' : 'en';
+      document.title = isTr
+        ? 'VakitNote — Hatırlatıcı ve Günlük Planlayıcı'
+        : 'VakitNote — Reminders & Daily Planner';
+      document.querySelectorAll('[data-en]').forEach((el) => {
+        el.textContent = isTr ? el.getAttribute('data-tr') : el.getAttribute('data-en');
+      });
+      document.getElementById('btn-en').classList.toggle('active', !isTr);
+      document.getElementById('btn-tr').classList.toggle('active', isTr);
+      updateThemeButton(lang, document.documentElement.getAttribute('data-theme') || getTheme());
+    }
+
+    function syncFromStorage() {
+      applyTheme(getTheme(), false);
+      setLang(getLang(), false);
+    }
+
+    syncFromStorage();
+    window.addEventListener('pageshow', syncFromStorage);
+    window.addEventListener('storage', syncFromStorage);
+  </script>
+</body>
+</html>
