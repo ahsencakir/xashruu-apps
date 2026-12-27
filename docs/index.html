@@ -50,7 +50,7 @@
       line-height: 1.58;
       transition: background 0.2s ease, color 0.2s ease;
     }
-    .wrap { max-width: 960px; margin: 0 auto; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
     header {
       display: flex;
       justify-content: space-between;
@@ -102,18 +102,18 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 22px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
     .card:hover { transform: translateY(-2px); border-color: var(--accent); }
@@ -130,23 +130,36 @@
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .tag.music { color: var(--music-accent); background: var(--music-soft); }
     .tag.game { color: var(--game-accent); background: var(--game-soft); }
     .card h3 { margin: 0 0 8px; font-size: 1.2rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.62;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
       background: var(--accent);
       color: var(--accent-ink);
+      white-space: nowrap;
     }
     .btn.music {
       background: var(--music-accent);
@@ -179,12 +192,13 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 16px;
+      gap: 20px;
       flex-wrap: wrap;
     }
-    .ext-head-info { max-width: 580px; }
+    .ext-head-info { flex: 1 1 480px; max-width: 720px; }
+    .ext-head .actions { flex-shrink: 0; }
     .ext-head h3 { margin: 0 0 6px; font-size: 1.2rem; }
-    .ext-head p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .ext-head p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.62; text-wrap: pretty; }
     .ext-stores {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -262,9 +276,9 @@
     <div class="grid">
       <article class="card">
         <div>
-          <span class="tag" data-en="Music • Windows &amp; Android" data-tr="Müzik • Windows ve Android"></span>
+          <span class="tag" data-en="Music • Windows &amp; Android" data-tr="Müzik • Windows &amp; Android"></span>
           <h3>Ashlyra</h3>
-          <p data-en="Personal, offline-first music player for Windows &amp; Android featuring a native Floating Island, synced translated lyrics, Spotify &amp; YouTube Music import, Discord Rich Presence, and local Wi-Fi Connect." data-tr="Windows ve Android için kişisel, çevrimdışı öncelikli müzik oynatıcı: Yüzen Ada baloncuğu, çevirili senkron şarkı sözleri, Spotify ve YT Music içe aktarma, Discord Rich Presence ve yerel Wi-Fi eşleştirme."></p>
+          <p data-en="Offline-first music player for Windows &amp; Android with a native Floating Island, synced translated lyrics, Spotify &amp; YT Music import, Discord RPC, and local Wi-Fi Connect." data-tr="Windows ve Android için çevrimdışı öncelikli müzik oynatıcı: Yüzen Ada, çevirili senkron şarkı sözleri, Spotify/YT Music aktarımı, Discord RPC ve yerel Wi-Fi eşleştirme."></p>
         </div>
         <div class="actions">
           <a class="btn" href="./ashlyra/" data-en="Explore &amp; Download →" data-tr="İncele ve İndir →"></a>
@@ -274,9 +288,9 @@
 
       <article class="card">
         <div>
-          <span class="tag" data-en="Books &amp; Reading • Windows (Live) &amp; Android (Beta)" data-tr="Kitap ve Okuma • Windows (Yayında) &amp; Android (Beta)"></span>
+          <span class="tag" data-en="Reading • Windows &amp; Android Beta" data-tr="Okuma • Windows &amp; Android Beta"></span>
           <h3>Ashlibris</h3>
-          <p data-en="Local-first personal library, physical bookcase shelves, interactive TR/EN e-book reader with 147k offline dictionary, SM-2 flashcards, and local Wi-Fi QR sync." data-tr="Çevrimdışı öncelikli kişisel kütüphane, fiziksel kitaplık rafları, 147 bin kelimelik gömülü sözlüklü TR/EN okuyucu, SM-2 kartlar ve yerel Wi-Fi QR aktarım."></p>
+          <p data-en="Local-first personal library with physical bookcase shelves, a TR/EN e-book reader, 147k offline dictionary, SM-2 vocabulary flashcards, and local Wi-Fi QR sync." data-tr="Fiziksel kitaplık rafları, 147 bin kelimelik gömülü sözlüklü TR/EN e-kitap okuyucu, SM-2 kelime kartları ve yerel Wi-Fi QR aktarımı sunan kişisel kütüphane."></p>
         </div>
         <div class="actions">
           <a class="btn" href="./ashlibris/" data-en="Explore &amp; Download →" data-tr="İncele ve İndir →"></a>
@@ -286,9 +300,9 @@
 
       <article class="card">
         <div>
-          <span class="tag" data-en="Reminders &amp; Notes • Windows (Live) &amp; Android (Beta)" data-tr="Hatırlatıcı &amp; Notlar • Windows (Yayında) &amp; Android (Beta)"></span>
+          <span class="tag" data-en="Reminders • Windows &amp; Android Beta" data-tr="Hatırlatıcı • Windows &amp; Android Beta"></span>
           <h3>VakitNote</h3>
-          <p data-en="Offline-first personal reminder and daily planner with a native Windows pinnable desktop card, system tray, weekly/monthly calendar, repeating plans, and Android home widgets." data-tr="Masaüstüne pinlenebilen Windows hatırlatıcı kartı, sistem tepsisi, haftalık/aylık takvim, tekrarlayan planlar ve Android widget stüdyosuyla çevrimdışı öncelikli kişisel hatırlatıcı."></p>
+          <p data-en="Offline-first personal reminder and daily planner with a native Windows pinnable desktop card, system tray, weekly/monthly calendar, repeating plans, and Android widgets." data-tr="Masaüstüne pinlenebilen Windows hatırlatıcı kartı, sistem tepsisi, haftalık/aylık takvim, tekrarlayan planlar ve Android widget stüdyosuyla kişisel hatırlatıcı."></p>
         </div>
         <div class="actions">
           <a class="btn" href="./vakitnote/" data-en="Explore &amp; Download →" data-tr="İncele ve İndir →"></a>
@@ -363,7 +377,7 @@
     <div class="grid">
       <article class="card">
         <div>
-          <span class="tag game" data-en="Game • Web (Live) &amp; Android (Beta)" data-tr="Oyun • Web (Yayında) &amp; Android (Beta)"></span>
+          <span class="tag game" data-en="Game • Web &amp; Android Beta" data-tr="Oyun • Web &amp; Android Beta"></span>
           <h3>CheckRift</h3>
           <p data-en="Fast-paced strategy &amp; tactical challenge game built for quick sessions and replayable rounds." data-tr="Hızlı oturumlar ve tekrar oynanabilir turlar için tasarlanmış tempolu strateji oyunu."></p>
         </div>
