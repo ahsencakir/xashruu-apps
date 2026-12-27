@@ -167,31 +167,17 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 22px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
     .ext-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .browser-icons {
-      display: flex;
-      align-items: center;
-      height: 44px;
-      margin-bottom: 12px;
-    }
-    .browser-icons svg {
-      width: 40px;
-      height: 40px;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
-    }
-    .browser-icons svg + svg {
-      margin-left: -10px;
-    }
     .ext-card h3 {
       margin: 0 0 4px;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       letter-spacing: -0.01em;
     }
     .ext-card p {
@@ -322,76 +308,23 @@
       </div>
     </section>
 
-    <h2 class="section-title" data-en="Browser Extensions" data-tr="Tarayıcı Uzantıları">Browser Extensions</h2>
+    <h2 class="section-title" data-en="Browser Stores" data-tr="Tarayıcı Mağazaları">Browser Stores</h2>
     <div class="ext-grid">
       <article class="ext-card">
         <div>
-          <div class="browser-icons" aria-hidden="true">
-            <!-- Chrome -->
-            <svg viewBox="0 0 48 48">
-              <circle cx="24" cy="24" r="22" fill="#4CAF50"/>
-              <path d="M24 2A22 22 0 0 1 43.05 13H24a11 11 0 0 0-9.53 5.5L7.1 5.75A21.93 21.93 0 0 1 24 2Z" fill="#EA4335"/>
-              <path d="M43.05 13A22 22 0 0 1 24 46l9.53-16.5A11 11 0 0 0 24 13h19.05Z" fill="#FBBC05"/>
-              <circle cx="24" cy="24" r="10.5" fill="#FFFFFF"/>
-              <circle cx="24" cy="24" r="8" fill="#1A73E8"/>
-            </svg>
-            <!-- Edge -->
-            <svg viewBox="0 0 48 48">
-              <defs>
-                <linearGradient id="edge-a" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#35C1F1"/>
-                  <stop offset="100%" stop-color="#0078D4"/>
-                </linearGradient>
-                <linearGradient id="edge-b" x1="0%" y1="100%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#0C59A4"/>
-                  <stop offset="100%" stop-color="#11B981"/>
-                </linearGradient>
-              </defs>
-              <circle cx="24" cy="24" r="21.5" fill="url(#edge-a)"/>
-              <path d="M41.5 34.5C37.5 41.5 30 45.5 22 45.2 10.8 44.8 2.5 35.5 2.8 24.5c.2-7.6 4.7-14.2 11.2-17.4-2.8 4.4-3.6 10.6-.2 15.8 3.6 5.4 11 6.7 16.5 4.3 3.9-1.7 7.8-.2 11.2 7.3Z" fill="url(#edge-b)"/>
-              <circle cx="25.5" cy="23" r="7.5" fill="#0B1320" opacity="0.22"/>
-            </svg>
-            <!-- Brave -->
-            <svg viewBox="0 0 48 48">
-              <path d="M24 3 40 9l3 10-4 15-15 11L9 34 5 19 8 9 24 3Z" fill="#FB542B"/>
-              <path d="M24 10 35 14l-2 14-9 8-9-8-2-14 11-4Z" fill="#FFFFFF"/>
-              <path d="M18 19h12l-2 5 3 4-7 4-7-4 3-4-2-5Z" fill="#FB542B"/>
-            </svg>
-          </div>
-          <h3>Chrome, Edge &amp; Brave</h3>
-          <p data-en="One extension for all three Chromium browsers." data-tr="Üç tarayıcı için tek bir uzantı."></p>
+          <h3>Chrome Web Store</h3>
+          <p data-en="Chrome · Brave · Opera · Vivaldi" data-tr="Chrome · Brave · Opera · Vivaldi"></p>
         </div>
         <!-- CHROME_WEB_STORE_URL: Replace href and remove 'soon' class once approved -->
-        <a id="ashtab-chrome-btn" class="btn btn-block soon" href="#" aria-disabled="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span data-en="Chrome Web Store (In Review)" data-tr="Chrome Web Mağazası (İncelemede)"></span>
-        </a>
+        <a id="ashtab-chrome-btn" class="btn btn-block soon" href="#" aria-disabled="true" data-en="Chrome Web Store (In Review)" data-tr="Chrome Web Mağazası (İncelemede)"></a>
       </article>
 
       <article class="ext-card">
         <div>
-          <div class="browser-icons" aria-hidden="true">
-            <!-- Firefox -->
-            <svg viewBox="0 0 48 48">
-              <defs>
-                <linearGradient id="ff-a" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FFBD4F"/>
-                  <stop offset="50%" stop-color="#FF6A3D"/>
-                  <stop offset="100%" stop-color="#9059FF"/>
-                </linearGradient>
-              </defs>
-              <circle cx="24" cy="24" r="21.5" fill="url(#ff-a)"/>
-              <circle cx="25" cy="25" r="10.5" fill="#4A2E8E"/>
-              <path d="M35 12c4 5 5 13 1 20-4.5 7.5-14 10-21.5 6C22 40 30 35 32 27c1.4-5.5-.5-11-5-14 3-.5 5.5-.5 8-1Z" fill="#FF980E" opacity="0.88"/>
-            </svg>
-          </div>
-          <h3>Firefox &amp; Zen</h3>
-          <p data-en="Windows · macOS · Linux" data-tr="Windows · macOS · Linux"></p>
+          <h3>Firefox Add-ons</h3>
+          <p data-en="Firefox · Zen Browser (Windows · macOS · Linux)" data-tr="Firefox · Zen Browser (Windows · macOS · Linux)"></p>
         </div>
-        <a class="btn btn-block" href="https://addons.mozilla.org/firefox/addon/ashtab-tabs-bookmarks/" target="_blank" rel="noopener noreferrer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span data-en="Download for Firefox" data-tr="Firefox için İndir"></span>
-        </a>
+        <a class="btn btn-block" href="https://addons.mozilla.org/firefox/addon/ashtab-tabs-bookmarks/" target="_blank" rel="noopener noreferrer" data-en="Download on Firefox Add-ons →" data-tr="Firefox Mağazasından İndir →"></a>
       </article>
     </div>
 
