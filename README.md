@@ -10,6 +10,7 @@ Tüm **Xashruu** uygulama ve oyunlarının vitrin sayfası:
 
 - **Ashlyra** — Windows ve Android için çevrimdışı öncelikli müzik oynatıcı ([İncele ve İndir](https://ahsencakir.github.io/xashruu-apps/ashlyra/))
 - **Ashlibris** — Windows ve Android için kişisel kütüphane ve e-kitap okuyucu ([İncele ve İndir](https://ahsencakir.github.io/xashruu-apps/ashlibris/))
+- **AshTab: Sekme ve Yer İmleri** — Firefox, Zen, Chrome, Edge ve Brave için %100 yerel yeni sekme ve yer imi çalışma alanı ([İncele ve İndir](https://ahsencakir.github.io/xashruu-apps/ashtab/))
 - **CheckRift** — Web ve Android için tempolu strateji oyunu ([Tarayıcıda Oyna](https://ahsencakir.github.io/CheckRift/))
 
 ### Kapalı Beta
@@ -36,6 +37,7 @@ Showcase page for all **Xashruu** cross-platform apps and games:
 
 - **Ashlyra** — Offline-first music player for Windows & Android ([Explore & Download](https://ahsencakir.github.io/xashruu-apps/ashlyra/))
 - **Ashlibris** — Personal library & e-book reader for Windows & Android ([Explore & Download](https://ahsencakir.github.io/xashruu-apps/ashlibris/))
+- **AshTab: Tabs & Bookmarks** — 100% local visual new tab & bookmark workspace for Firefox, Zen, Chrome, Edge & Brave ([Explore & Download](https://ahsencakir.github.io/xashruu-apps/ashtab/))
 - **CheckRift** — Fast-paced strategy game on Web & Android ([Play on Web](https://ahsencakir.github.io/CheckRift/))
 
 ## Closed Beta

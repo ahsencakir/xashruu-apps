@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AshTab — Visual New Tab Workspace for Tabs &amp; Bookmarks</title>
+  <style>
+    :root {
+      --bg: #f4f8f8;
+      --bg-glow: #d8f1ec;
+      --surface: #ffffff;
+      --surface-alt: #f8fbfb;
+      --border: #d7e6e4;
+      --text: #0f2422;
+      --muted: #4b6561;
+      --accent: #0f766e;
+      --accent-hover: #0d625b;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(15, 118, 110, 0.12);
+      --soon-bg: rgba(75, 101, 97, 0.08);
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1320;
+      --bg-glow: #113a3d;
+      --surface: #131f33;
+      --surface-alt: #101b2c;
+      --border: #243652;
+      --text: #f8fafc;
+      --muted: #9fb0c7;
+      --accent: #14b8a6;
+      --accent-hover: #2dd4bf;
+      --accent-ink: #042f2e;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --soon-bg: rgba(159, 176, 199, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, var(--bg-glow) 0%, var(--bg) 48%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 56px;
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .controls { display: inline-flex; align-items: center; gap: 8px; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: var(--accent-ink); }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .hero-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 14px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; line-height: 1.15; }
+    .hero p { margin: 8px 0 18px; color: var(--muted); font-size: 1rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn.secondary:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .btn.soon {
+      background: var(--soon-bg);
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      cursor: default;
+      pointer-events: none;
+    }
+    .section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin: 24px 0 14px;
+    }
+    .ext-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .ext-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .ext-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .browser-icons {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      margin-bottom: 12px;
+    }
+    .browser-icons svg {
+      width: 40px;
+      height: 40px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
+    }
+    .browser-icons svg + svg {
+      margin-left: -10px;
+    }
+    .ext-card h3 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+    .ext-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .btn-block {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .features li {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+    .features strong { display: block; margin-bottom: 3px; color: var(--text); }
+    .features span { color: var(--muted); font-size: 0.86rem; }
+    .note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 8px 0 0;
+    }
+    .note code {
+      background: var(--accent-soft);
+      color: var(--text);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.85em;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('xashruu_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="../" data-en="← All Xashruu Apps" data-tr="← Tüm Xashruu Uygulamaları"></a>
+      <div class="controls">
+        <button type="button" id="btn-theme" class="theme-btn" onclick="toggleTheme()"></button>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" id="btn-en" class="lang-btn active" onclick="setLang('en')">EN</button>
+          <button type="button" id="btn-tr" class="lang-btn" onclick="setLang('tr')">TR</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="hero">
+      <span class="badge" data-en="Browser Extension • 100% Local • Zero Tracking" data-tr="Tarayıcı Uzantısı • %100 Yerel • Sıfır Takip"></span>
+      <div class="hero-head">
+        <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">
+          <defs>
+            <linearGradient id="at-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1E2530"/>
+              <stop offset="100%" stop-color="#10141C"/>
+            </linearGradient>
+            <linearGradient id="at-coral" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F17A6E"/>
+              <stop offset="100%" stop-color="#D9534F"/>
+            </linearGradient>
+            <linearGradient id="at-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#76DEC8"/>
+              <stop offset="100%" stop-color="#45B8A0"/>
+            </linearGradient>
+            <linearGradient id="at-slate" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E2E8F0"/>
+              <stop offset="100%" stop-color="#94A3B8"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#at-bg)" stroke="#2E3748" stroke-width="2.5"/>
+          <rect x="26" y="29" width="76" height="19" rx="7" fill="url(#at-coral)"/>
+          <rect x="26" y="56" width="52" height="19" rx="7" fill="url(#at-teal)"/>
+          <circle cx="92" cy="65.5" r="9.5" fill="none" stroke="url(#at-coral)" stroke-width="4.5"/>
+          <rect x="26" y="83" width="76" height="19" rx="7" fill="url(#at-slate)"/>
+          <rect x="35" y="90" width="22" height="5" rx="2.5" fill="#18202B"/>
+        </svg>
+        <div>
+          <h1>AshTab: Tabs &amp; Bookmarks</h1>
+        </div>
+      </div>
+      <p data-en="Turn your New Tab page into a calm, ultra-fast workspace uniting live browser tabs, frosted-glass bookmark boards, animated GIF/MP4/WebM wallpapers, and one-click Low-RAM session saving — with zero accounts and zero cloud tracking." data-tr="Yeni Sekme sayfanı açık tarayıcı sekmelerini, buzlu cam yer imi panolarını, hareketli GIF/MP4/WebM duvar kağıtlarını ve tek tıkla düşük RAM oturum kaydını birleştiren sakin ve hızlı bir çalışma alanına dönüştür — hesap yok, bulut takibi yok."></p>
+      <div class="cta-row">
+        <a class="btn secondary" href="https://ahsencakir.github.io/xashruu-policies/ashtab/" data-en="Privacy Policy" data-tr="Gizlilik Politikası"></a>
+      </div>
+    </section>
+
+    <h2 class="section-title" data-en="Browser Extensions" data-tr="Tarayıcı Uzantıları">Browser Extensions</h2>
+    <div class="ext-grid">
+      <article class="ext-card">
+        <div>
+          <div class="browser-icons" aria-hidden="true">
+            <!-- Chrome -->
+            <svg viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="22" fill="#4CAF50"/>
+              <path d="M24 2A22 22 0 0 1 43.05 13H24a11 11 0 0 0-9.53 5.5L7.1 5.75A21.93 21.93 0 0 1 24 2Z" fill="#EA4335"/>
+              <path d="M43.05 13A22 22 0 0 1 24 46l9.53-16.5A11 11 0 0 0 24 13h19.05Z" fill="#FBBC05"/>
+              <circle cx="24" cy="24" r="10.5" fill="#FFFFFF"/>
+              <circle cx="24" cy="24" r="8" fill="#1A73E8"/>
+            </svg>
+            <!-- Edge -->
+            <svg viewBox="0 0 48 48">
+              <defs>
+                <linearGradient id="edge-a" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#35C1F1"/>
+                  <stop offset="100%" stop-color="#0078D4"/>
+                </linearGradient>
+                <linearGradient id="edge-b" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0C59A4"/>
+                  <stop offset="100%" stop-color="#11B981"/>
+                </linearGradient>
+              </defs>
+              <circle cx="24" cy="24" r="21.5" fill="url(#edge-a)"/>
+              <path d="M41.5 34.5C37.5 41.5 30 45.5 22 45.2 10.8 44.8 2.5 35.5 2.8 24.5c.2-7.6 4.7-14.2 11.2-17.4-2.8 4.4-3.6 10.6-.2 15.8 3.6 5.4 11 6.7 16.5 4.3 3.9-1.7 7.8-.2 11.2 7.3Z" fill="url(#edge-b)"/>
+              <circle cx="25.5" cy="23" r="7.5" fill="#0B1320" opacity="0.22"/>
+            </svg>
+            <!-- Brave -->
+            <svg viewBox="0 0 48 48">
+              <path d="M24 3 40 9l3 10-4 15-15 11L9 34 5 19 8 9 24 3Z" fill="#FB542B"/>
+              <path d="M24 10 35 14l-2 14-9 8-9-8-2-14 11-4Z" fill="#FFFFFF"/>
+              <path d="M18 19h12l-2 5 3 4-7 4-7-4 3-4-2-5Z" fill="#FB542B"/>
+            </svg>
+          </div>
+          <h3>Chrome, Edge &amp; Brave</h3>
+          <p data-en="One extension for all three Chromium browsers." data-tr="Üç tarayıcı için tek bir uzantı."></p>
+        </div>
+        <!-- CHROME_WEB_STORE_URL: Replace href and remove 'soon' class once approved -->
+        <a id="ashtab-chrome-btn" class="btn btn-block soon" href="#" aria-disabled="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-en="Chrome Web Store (In Review)" data-tr="Chrome Web Mağazası (İncelemede)"></span>
+        </a>
+      </article>
+
+      <article class="ext-card">
+        <div>
+          <div class="browser-icons" aria-hidden="true">
+            <!-- Firefox -->
+            <svg viewBox="0 0 48 48">
+              <defs>
+                <linearGradient id="ff-a" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFBD4F"/>
+                  <stop offset="50%" stop-color="#FF6A3D"/>
+                  <stop offset="100%" stop-color="#9059FF"/>
+                </linearGradient>
+              </defs>
+              <circle cx="24" cy="24" r="21.5" fill="url(#ff-a)"/>
+              <circle cx="25" cy="25" r="10.5" fill="#4A2E8E"/>
+              <path d="M35 12c4 5 5 13 1 20-4.5 7.5-14 10-21.5 6C22 40 30 35 32 27c1.4-5.5-.5-11-5-14 3-.5 5.5-.5 8-1Z" fill="#FF980E" opacity="0.88"/>
+            </svg>
+          </div>
+          <h3>Firefox &amp; Zen</h3>
+          <p data-en="Windows · macOS · Linux" data-tr="Windows · macOS · Linux"></p>
+        </div>
+        <a class="btn btn-block" href="https://addons.mozilla.org/firefox/addon/ashtab-tabs-bookmarks/" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-en="Download for Firefox" data-tr="Firefox için İndir"></span>
+        </a>
+      </article>
+    </div>
+
+    <section class="card">
+      <h2 data-en="Key Features" data-tr="Öne Çıkan Özellikler"></h2>
+      <ul class="features">
+        <li>
+          <strong data-en="3 Flexible Layouts" data-tr="3 Esnek Düzen"></strong>
+          <span data-en="Place boards freely around your wallpaper (Free Showcase), frame it with Side Columns, or switch to Auto Grid anytime." data-tr="Panoları duvar kağıdının etrafına özgürce yerleştir (Serbest Vitrin), Yan Sütunlar ile çerçevele veya Oto Izgara düzenine geç."></span>
+        </li>
+        <li>
+          <strong data-en="Live Tabs + Bookmarks Hybrid" data-tr="Açık Sekmeler + Yer İmleri"></strong>
+          <span data-en="Organize open browser tabs alongside permanent bookmark boards. Drag tabs across boards or pin any tab in one click." data-tr="Açık sekmelerini kalıcı yer imi panolarıyla birlikte yönet; panolar arasında sürükle veya tek tıkla sabitle."></span>
+        </li>
+        <li>
+          <strong data-en="Low-RAM Session Sleep" data-tr="Düşük RAM Oturum Uyutma"></strong>
+          <span data-en="Archive all open tabs in a board into permanent bookmarks and close them in one click to free memory; reopen anytime." data-tr="Bir panodaki açık sekmeleri tek tıkla kalıcı yer imine çevirip kapatarak RAM boşalt; istediğin an hepsini yeniden aç."></span>
+        </li>
+        <li>
+          <strong data-en="GIF, MP4 &amp; WebM Wallpapers" data-tr="GIF, MP4 ve WebM Duvar Kağıtları"></strong>
+          <span data-en="6 built-in offline wallpapers plus local image, GIF, MP4, and WebM uploads stored in IndexedDB with adaptive accent colors." data-tr="6 yerleşik çevrimdışı duvar kağıdı ve IndexedDB'de saklanan yerel görsel, GIF, MP4, WebM desteği; tema vurgusu otomatik uyum sağlar."></span>
+        </li>
+        <li>
+          <strong data-en="Zen Focus &amp; Privacy Blur" data-tr="Zen Odağı ve Gizlilik Bulanıklığı"></strong>
+          <span data-en="Hide boards with Alt+Z for a clean wallpaper clock, or blur all titles, notes, and icons with Alt+B during screen shares." data-tr="Alt+Z ile sade saatli duvar kağıdı vitrinine geç, Alt+B ile ekran paylaşımında tüm başlık, not ve simgeleri tek tıkla bulanıklaştır."></span>
+        </li>
+        <li>
+          <strong data-en="Quick-Save, Import &amp; JSON Backup" data-tr="Hızlı Kaydet, İçe Aktarma ve Yedek"></strong>
+          <span data-en="Save tabs from the toolbar popup or right-click menu, import browser bookmarks or HTML, and back up everything as JSON." data-tr="Araç çubuğu popup'ı veya sağ tıkla kaydet; tarayıcı yer imlerini ya da HTML'i içe aktar ve tüm düzenini JSON olarak yedekle."></span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Tips &amp; Privacy" data-tr="İpuçları ve Gizlilik"></h2>
+      <p class="note" data-en="100% Local &amp; Private: AshTab never collects analytics, never requires an account, and stores all boards, links, and uploaded wallpapers strictly inside your own browser." data-tr="%100 Yerel ve Gizli: AshTab hiçbir analitik toplamaz, hesap istemez; tüm panolarınızı, bağlantılarınızı ve duvar kağıtlarınızı yalnızca kendi tarayıcınızda saklar."></p>
+      <p class="note" data-en="Zen Browser Tip: If Ctrl+T opens Zen's floating URL bar instead of AshTab, open about:config and set zen.urlbar.replace-newtab to false." data-tr="Zen Browser İpucu: Ctrl+T yaptığınızda AshTab yerine Zen'in yüzen adres çubuğu açılıyorsa about:config sayfasından zen.urlbar.replace-newtab ayarını false yapın."></p>
+    </section>
+
+    <footer>
+      <span>© 2026 Xashruu &middot; All Rights Reserved</span>
+      <span><a href="mailto:xashruu.interactive@outlook.com">xashruu.interactive@outlook.com</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const THEME_KEY = 'xashruu_theme';
+    const LANG_KEY = 'xashruu_lang';
+
+    function getTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark' || saved === 'light') return saved;
+      } catch (e) {}
+      return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        ? 'dark'
+        : 'light';
+    }
+
+    function getLang() {
+      try {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved === 'en' || saved === 'tr') return saved;
+      } catch (e) {}
+      return (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+    }
+
+    function applyTheme(theme, persist) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (persist) {
+        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+      }
+      updateThemeButton(getLang(), theme);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || getTheme();
+      applyTheme(current === 'dark' ? 'light' : 'dark', true);
+    }
+
+    function updateThemeButton(lang, theme) {
+      const isTr = lang === 'tr';
+      const btn = document.getElementById('btn-theme');
+      if (!btn) return;
+      btn.textContent = theme === 'dark'
+        ? (isTr ? '☀️ Açık' : '☀️ Light')
+        : (isTr ? '🌙 Koyu' : '🌙 Dark');
+    }
+
+    function setLang(lang, persist) {
+      const isTr = lang === 'tr';
+      if (persist !== false) {
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      }
+      document.documentElement.lang = isTr ? 'tr' : 'en';
+      document.title = isTr
+        ? 'AshTab — Sekme ve Yer İmleri Çalışma Alanı'
+        : 'AshTab — Visual New Tab Workspace for Tabs & Bookmarks';
+      document.querySelectorAll('[data-en]').forEach((el) => {
+        el.textContent = isTr ? el.getAttribute('data-tr') : el.getAttribute('data-en');
+      });
+      document.getElementById('btn-en').classList.toggle('active', !isTr);
+      document.getElementById('btn-tr').classList.toggle('active', isTr);
+      updateThemeButton(lang, document.documentElement.getAttribute('data-theme') || getTheme());
+    }
+
+    function syncFromStorage() {
+      applyTheme(getTheme(), false);
+      setLang(getLang(), false);
+    }
+
+    syncFromStorage();
+    window.addEventListener('pageshow', syncFromStorage);
+    window.addEventListener('storage', syncFromStorage);
+  </script>
+</body>
+</html>
