@@ -230,15 +230,28 @@
     }
     .guide-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
+    @media (max-width: 640px) {
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
     .guide-box {
+      min-width: 0;
       background: var(--accent-soft);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .guide-box-body {
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -252,18 +265,23 @@
       margin: 0;
       color: var(--muted);
       font-size: 0.88rem;
+      line-height: 1.55;
     }
     .guide-steps {
       margin: 0;
       padding-left: 18px;
       color: var(--muted);
       font-size: 0.86rem;
+      line-height: 1.55;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
     .guide-steps code,
     .guide-box p code {
+      display: inline;
+      overflow-wrap: anywhere;
+      word-break: break-word;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
@@ -275,11 +293,15 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 4px;
     }
     .guide-actions .btn {
       padding: 8px 13px;
       font-size: 0.84rem;
+    }
+    .guide-footnote {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
     footer {
       margin-top: 32px;
@@ -414,36 +436,44 @@
       <h2 data-en="Clean Top Bar &amp; Browser Tips" data-tr="Temiz Üst Çubuk ve Tarayıcı İpuçları"></h2>
       <div class="guide-grid">
         <div class="guide-box">
-          <h3 data-en="Clean Tab Bar (Low-RAM Mode)" data-tr="Temiz Sekme Çubuğu (Düşük RAM Modu)"></h3>
-          <p data-en="Open any board's “…” menu and click “Save &amp; close open tabs” to turn open tabs into permanent bookmarks, clear the top tab strip, and free browser RAM. Reopen anytime with one click." data-tr="Herhangi bir panonun “…” menüsünden “Açık sekmeleri kaydet ve kapat” seçeneğine basarak açık sekmeleri kalıcı yer imine çevirebilir, üst sekme çubuğunu boşaltabilir ve RAM tasarrufu yapabilirsiniz. İstediğiniz an tek tıkla geri açabilirsiniz."></p>
+          <div class="guide-box-body">
+            <h3 data-en="Clean Tab Bar (Low-RAM Mode)" data-tr="Temiz Sekme Çubuğu (Düşük RAM Modu)"></h3>
+            <p data-en="Open any board's “…” menu and choose “Save &amp; close open tabs” to convert open tabs into permanent bookmarks, clear the top tab strip, and free browser RAM." data-tr="Herhangi bir panonun “…” menüsünden “Açık sekmeleri kaydet ve kapat” seçeneğini kullanarak açık sekmeleri kalıcı yer imine çevirebilir, üst sekme çubuğunu temizleyip RAM tasarrufu yapabilirsiniz."></p>
+          </div>
         </div>
 
         <div class="guide-box">
-          <h3 data-en="Zen Browser" data-tr="Zen Browser"></h3>
-          <p><span data-en="Built-in Compact Mode auto-hides the browser bars:" data-tr="Yerleşik Compact Mode tarayıcı çubuklarını otomatik gizler:"></span> <code>Ctrl+Alt+C</code></p>
-          <p><span data-en="If Ctrl+T opens Zen's floating URL bar instead of AshTab, open" data-tr="Ctrl+T yaptığınızda AshTab yerine Zen'in yüzen adres çubuğu açılıyorsa"></span> <code>about:config</code> <span data-en="and set" data-tr="sayfasında"></span> <code>zen.urlbar.replace-newtab</code> <span data-en="to" data-tr="ayarını"></span> <code>false</code><span data-en="." data-tr=" yapın."></span></p>
+          <div class="guide-box-body">
+            <h3 data-en="Zen Browser" data-tr="Zen Browser"></h3>
+            <p><span data-en="Press" data-tr="Yerleşik Compact Mode ile tarayıcı çubuklarını gizlemek için"></span> <code>Ctrl+Alt+C</code> <span data-en="to toggle Zen's built-in Compact Mode and auto-hide browser bars." data-tr="kısayolunu kullanın."></span></p>
+            <p><span data-en="If Ctrl+T opens the floating URL bar instead of AshTab, open" data-tr="Ctrl+T yaptığınızda AshTab yerine yüzen adres çubuğu açılıyorsa"></span> <code>about:config</code><span data-en=", set" data-tr=" içinde"></span> <code>zen.urlbar.replace-newtab</code> <span data-en="to" data-tr="ayarını"></span> <code>false</code><span data-en="." data-tr=" yapın."></span></p>
+          </div>
         </div>
 
         <div class="guide-box">
-          <h3 data-en="Firefox (Optional Auto-Hide Top Bar)" data-tr="Firefox (İsteğe Bağlı Üst Çubuk Gizleme)"></h3>
-          <ol class="guide-steps">
-            <li><span data-en="Open" data-tr="Açın:"></span> <code>about:config</code> <span data-en="and set" data-tr="→"></span> <code>toolkit.legacyUserProfileCustomizations.stylesheets</code> <span data-en="to" data-tr="ayarını"></span> <code>true</code><span data-en="." data-tr=" yapın."></span></li>
-            <li><span data-en="Open" data-tr="Açın:"></span> <code>about:support</code> <span data-en="→ click Open Folder next to Profile Folder." data-tr="→ Profil Dizini yanındaki Dizini Aç düğmesine basın."></span></li>
-            <li><span data-en="Create a folder named" data-tr="İçinde şu isimde klasör oluşturun:"></span> <code>chrome</code><span data-en="." data-tr="."></span></li>
-            <li><span data-en="Download and place" data-tr="İndirip şu adla içine koyun:"></span> <code>userChrome.css</code> <span data-en="inside it." data-tr="."></span></li>
-            <li data-en="Restart Firefox. To revert, delete userChrome.css and restart." data-tr="Firefox'u yeniden başlatın. Geri almak için userChrome.css dosyasını silip yeniden başlatın."></li>
-          </ol>
+          <div class="guide-box-body">
+            <h3 data-en="Firefox (Auto-Hide Top Bar)" data-tr="Firefox (Üst Çubuğu Otomatik Gizleme)"></h3>
+            <ol class="guide-steps">
+              <li><code>about:config</code> → <code>toolkit.legacyUserProfileCustomizations.stylesheets</code> = <code>true</code></li>
+              <li><code>about:support</code> → <span data-en="Open Profile Folder" data-tr="Profil Dizini → Dizini Aç"></span></li>
+              <li><span data-en="Create a" data-tr="İçinde"></span> <code>chrome</code> <span data-en="folder inside" data-tr="adlı klasör oluşturun"></span></li>
+              <li><span data-en="Place the downloaded" data-tr="İndirdiğiniz"></span> <code>userChrome.css</code> <span data-en="file inside chrome/" data-tr="dosyasını bu klasöre koyun"></span></li>
+              <li data-en="Restart Firefox (delete the file anytime to revert)" data-tr="Firefox'u yeniden başlatın (geri almak için dosyayı silmeniz yeterli)"></li>
+            </ol>
+          </div>
           <div class="guide-actions">
             <a class="btn secondary" href="./userChrome.css" download="userChrome.css" data-en="Download userChrome.css" data-tr="userChrome.css İndir"></a>
           </div>
         </div>
 
         <div class="guide-box">
-          <h3 data-en="Chrome, Brave, Opera &amp; Vivaldi" data-tr="Chrome, Brave, Opera ve Vivaldi"></h3>
-          <p><span data-en="Chromium browsers do not allow extensions or CSS to hide the native top tab strip. Press" data-tr="Chromium tabanlı tarayıcılar eklenti veya CSS ile üst sekme çubuğunu gizlemeye izin vermez. Temiz duvar kağıdı görünümü için"></span> <code>F11</code> <span data-en="for fullscreen mode and pair it with AshTab's “Save &amp; close open tabs” for a distraction-free workspace." data-tr="tam ekran modunu AshTab'in “Açık sekmeleri kaydet ve kapat” özelliğiyle birlikte kullanabilirsiniz."></span></p>
+          <div class="guide-box-body">
+            <h3 data-en="Chrome, Brave, Opera &amp; Vivaldi" data-tr="Chrome, Brave, Opera ve Vivaldi"></h3>
+            <p><span data-en="Chromium browsers do not allow extensions or CSS to hide the native tab strip. Use" data-tr="Chromium tabanlı tarayıcılar eklenti veya CSS ile üst sekme çubuğunu gizlemeye izin vermez. Sade bir çalışma alanı için"></span> <code>F11</code> <span data-en="fullscreen mode together with AshTab's “Save &amp; close open tabs” for a clean, distraction-free workspace." data-tr="tam ekran modunu AshTab'in “Açık sekmeleri kaydet ve kapat” özelliğiyle birlikte kullanabilirsiniz."></span></p>
+          </div>
         </div>
       </div>
-      <p class="note" data-en="100% Local &amp; Private: AshTab never collects analytics, never requires an account, and stores all boards, links, and uploaded wallpapers strictly inside your own browser." data-tr="%100 Yerel ve Gizli: AshTab hiçbir analitik toplamaz, hesap istemez; tüm panolarınızı, bağlantılarınızı ve duvar kağıtlarınızı yalnızca kendi tarayıcınızda saklar."></p>
+      <p class="note guide-footnote" data-en="100% Local &amp; Private: AshTab never collects analytics, never requires an account, and stores all boards, links, and uploaded wallpapers strictly inside your own browser." data-tr="%100 Yerel ve Gizli: AshTab hiçbir analitik toplamaz, hesap istemez; tüm panolarınızı, bağlantılarınızı ve duvar kağıtlarınızı yalnızca kendi tarayıcınızda saklar."></p>
     </section>
 
     <footer>
