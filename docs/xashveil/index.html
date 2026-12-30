@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <title>Xashveil — Desktop Shell &amp; Dock for Windows 11</title>
+  <style>
+    :root {
+      --bg: #f4f8fa;
+      --bg-glow: #d8eef8;
+      --surface: #ffffff;
+      --border: #d5e3ea;
+      --text: #0f1f2a;
+      --muted: #4b6170;
+      --accent: #0284c7;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(2, 132, 199, 0.11);
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1018;
+      --bg-glow: #102a3f;
+      --surface: #131b27;
+      --border: #233146;
+      --text: #f3f7fb;
+      --muted: #9eb0c4;
+      --accent: #38bdf8;
+      --accent-ink: #071926;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, var(--bg-glow) 0%, var(--bg) 48%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 56px;
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .controls { display: inline-flex; align-items: center; gap: 8px; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: var(--accent-ink); }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .hero-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; line-height: 1.15; }
+    .hero p { margin: 8px 0 20px; color: var(--muted); font-size: 1rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .features li {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+    .features strong { display: block; margin-bottom: 3px; color: var(--text); }
+    .features span { color: var(--muted); font-size: 0.86rem; }
+    .note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 8px 0 0;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('xashruu_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="../" data-en="← All Xashruu Apps" data-tr="← Tüm Xashruu Uygulamaları"></a>
+      <div class="controls">
+        <button type="button" id="btn-theme" class="theme-btn" onclick="toggleTheme()"></button>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" id="btn-en" class="lang-btn active" onclick="setLang('en')">EN</button>
+          <button type="button" id="btn-tr" class="lang-btn" onclick="setLang('tr')">TR</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="hero">
+      <span class="badge" data-en="Windows 11 (x64) • Offline-First • No Account" data-tr="Windows 11 (x64) • Çevrimdışı Öncelikli • Hesap Gerektirmez"></span>
+      <div class="hero-head">
+        <img class="brand-icon" src="./icon.png" alt="Xashveil" width="52" height="52" />
+        <h1>Xashveil</h1>
+      </div>
+      <p data-en="A lightweight Windows 11 desktop shell featuring a 60 FPS glass &amp; transparency engine, 5 theme modes, customizable Dock, Top Bar, Start Menu, Quick Settings, Calendar, Bento Hub, and Dynamic Top Capsule." data-tr="Windows 11 için 60 FPS cam/saydamlık motoru, 5 tema modu, özelleştirilebilir Dock, Üst Bar, Başlat Menüsü, Hızlı Ayarlar, Takvim, Bento Hub ve Dinamik Üst Kapsül sunan hafif masaüstü kabuğu."></p>
+      <div class="cta-row">
+        <a class="btn" href="https://github.com/ahsencakir/xashveil/releases/latest" target="_blank" rel="noopener noreferrer" data-en="Download Latest Release (v1.0.0)" data-tr="En Güncel Sürümü İndir (v1.0.0)"></a>
+        <a class="btn secondary" href="https://github.com/ahsencakir/xashveil" target="_blank" rel="noopener noreferrer" data-en="GitHub Page" data-tr="GitHub Sayfası"></a>
+        <a class="btn secondary" href="https://ahsencakir.github.io/xashruu-policies/xashveil/" data-en="Privacy Policy" data-tr="Gizlilik Politikası"></a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Key Features" data-tr="Öne Çıkan Özellikler"></h2>
+      <ul class="features">
+        <li>
+          <strong data-en="60 FPS Glass &amp; Transparency Engine" data-tr="60 FPS Cam &amp; Saydamlık Motoru"></strong>
+          <span data-en="Switch between Frosted Glass and Pure Clear (0%–100% pixel-alpha) while text, icons, and covers stay 100% crisp and opaque." data-tr="Buzlu Cam ve Saf Şeffaf (%0–%100 piksel alfa) arasında geçiş yapın; metinler, ikonlar ve kapaklar her zaman %100 net ve opak kalsın."></span>
+        </li>
+        <li>
+          <strong data-en="5 Theme Modes &amp; Independent Accent" data-tr="5 Tema Modu &amp; Bağımsız Vurgu"></strong>
+          <span data-en="Dark (pure neutral), Light, System, Dynamic (media cover / wallpaper), and Custom (HSV/HEX picker with WCAG AA contrast)." data-tr="Koyu (saf nötr), Açık, Sistem, Dinamik (medya kapağı / duvar kâğıdı) ve Özel (WCAG AA kontrastlı HSV/HEX seçici)."></span>
+        </li>
+        <li>
+          <strong data-en="Customizable Dock &amp; Top Bar" data-tr="Özelleştirilebilir Dock &amp; Üst Bar"></strong>
+          <span data-en="Single Pill and Multi-Island dock styles, minimal glass top bar, system tray overflow, and per-monitor mixed-DPI support." data-tr="Tek Hap ve Çoklu Ada dock stilleri, minimal cam üst bar, sistem tepsisi kutusu ve monitör bazlı karma DPI desteği."></span>
+        </li>
+        <li>
+          <strong data-en="Start Menu, Search &amp; Bento Hub" data-tr="Başlat Menüsü, Arama &amp; Bento Hub"></strong>
+          <span data-en="Windows 11-proportioned Start layouts, 2-column Spotlight search, dynamic ★ A–Z quick-jump rail, and draggable Bento Hub (Alt+D)." data-tr="Windows 11 orantılı Başlat stilleri, 2 sütunlu Spotlight arama, dinamik ★ A–Z şeridi ve sürüklenebilir Bento Hub (Alt+D)."></span>
+        </li>
+        <li>
+          <strong data-en="Dynamic Top Capsule (4 Modes)" data-tr="Dinamik Üst Kapsül (4 Mod)"></strong>
+          <span data-en="Follow App, Dark, Light, or Cover Blur backdrop with quiet collapsed updates, hover expansion, and multi-monitor clamping." data-tr="Uygulamayı İzle, Koyu, Açık veya Kapak Bulanıklığı arka planı; sakin dar görünüm, hover genişleme ve ekran sınırı koruması."></span>
+        </li>
+        <li>
+          <strong data-en="Quick Settings, Calendar &amp; TR/EN UI" data-tr="Hızlı Ayarlar, Takvim &amp; TR/EN Arayüz"></strong>
+          <span data-en="Integrated 34 px glass Settings titlebar, optional weather widget, optional on-device AMD ADLX telemetry, and live TR/EN switching." data-tr="Entegre 34 px cam Ayarlar başlığı, isteğe bağlı hava durumu, cihaz içi AMD ADLX sensörleri ve canlı TR/EN dil desteği."></span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Installation &amp; Security Notes" data-tr="Kurulum ve Güvenlik Notları"></h2>
+      <p class="note" data-en="Installer vs Portable: Xashveil_1.0.0_x64-setup.exe installs per-user with a Start Menu shortcut and stores settings in %APPDATA%\Xashveil. Xashveil_1.0.0_x64-portable.zip requires no install and stores all settings beside xashveil.exe." data-tr="Kurulum vs Portable: Xashveil_1.0.0_x64-setup.exe kullanıcı klasörüne kurulur, Başlat kısayolu oluşturur ve ayarları %APPDATA%\Xashveil içinde tutar. Xashveil_1.0.0_x64-portable.zip kurulum gerektirmez ve tüm ayarları xashveil.exe yanında saklar."></p>
+      <p class="note" data-en="Windows SmartScreen &amp; Verification: Because Xashveil is packaged by an independent developer without a paid code-signing certificate, Windows may show a SmartScreen prompt on first launch. Click 'More info' → 'Run anyway'. Both v1.0.0 packages passed Windows Defender (MpCmdRun) with 0 threats." data-tr="Windows SmartScreen ve Doğrulama: Xashveil bireysel geliştirici tarafından ücretli kod imzalama sertifikası olmadan paketlendiği için ilk açılışta SmartScreen uyarısı çıkabilir. 'Ek bilgi' → 'Yine de çalıştır' adımlarını izleyin. Her iki v1.0.0 paketi Windows Defender (MpCmdRun) taramasında 0 tehdit ile doğrulandı."></p>
+    </section>
+
+    <footer>
+      <span>© 2026 Xashruu &middot; All Rights Reserved</span>
+      <span><a href="mailto:xashruu.interactive@outlook.com">xashruu.interactive@outlook.com</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const THEME_KEY = 'xashruu_theme';
+    const LANG_KEY = 'xashruu_lang';
+
+    function getTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark' || saved === 'light') return saved;
+      } catch (e) {}
+      return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        ? 'dark'
+        : 'light';
+    }
+
+    function getLang() {
+      try {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved === 'en' || saved === 'tr') return saved;
+      } catch (e) {}
+      return (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+    }
+
+    function applyTheme(theme, persist) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (persist) {
+        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+      }
+      updateThemeButton(getLang(), theme);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || getTheme();
+      applyTheme(current === 'dark' ? 'light' : 'dark', true);
+    }
+
+    function updateThemeButton(lang, theme) {
+      const isTr = lang === 'tr';
+      const btn = document.getElementById('btn-theme');
+      if (!btn) return;
+      btn.textContent = theme === 'dark'
+        ? (isTr ? '☀️ Açık' : '☀️ Light')
+        : (isTr ? '🌙 Koyu' : '🌙 Dark');
+    }
+
+    function setLang(lang, persist) {
+      const isTr = lang === 'tr';
+      if (persist !== false) {
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      }
+      document.documentElement.lang = isTr ? 'tr' : 'en';
+      document.title = isTr
+        ? 'Xashveil — Windows 11 Masaüstü Kabuğu ve Dock'
+        : 'Xashveil — Desktop Shell & Dock for Windows 11';
+      document.querySelectorAll('[data-en]').forEach((el) => {
+        el.textContent = isTr ? el.getAttribute('data-tr') : el.getAttribute('data-en');
+      });
+      document.getElementById('btn-en').classList.toggle('active', !isTr);
+      document.getElementById('btn-tr').classList.toggle('active', isTr);
+      updateThemeButton(lang, document.documentElement.getAttribute('data-theme') || getTheme());
+    }
+
+    function syncFromStorage() {
+      applyTheme(getTheme(), false);
+      setLang(getLang(), false);
+    }
+
+    syncFromStorage();
+    window.addEventListener('pageshow', syncFromStorage);
+    window.addEventListener('storage', syncFromStorage);
+  </script>
+</body>
+</html>
